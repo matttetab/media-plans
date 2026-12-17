@@ -6,6 +6,7 @@
 <title>ახალი წელი 2027 — მედია ფლენი</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Noto+Sans+Georgian:wght@400..800&display=swap" rel="stylesheet">
+<script type="application/json" id="seed">null</script>
 <style>
 /* VOICE: zoommer-ის შიდა მედია ფლენი — ენერგიული, მარტივად წასაკითხი, საახალწლოდ თბილი.
    IDEA: საახალწლო ვიტრინა — ნაძვის ტოტი ნათურებით ზედა ზოლში, ბარათებზე დადებული თოვლი.
@@ -1103,7 +1104,7 @@ body.editing #gantt .bar::before{left:5px}
 .kt:hover .kar{color:var(--c);border-color:var(--c)}
 .kmid{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:12px 16px 14px}
 .kmid b{font:700 30px/1 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kdots{width:min(48%,140px);height:auto;flex:none}
+.kdots{height:46px;width:auto;max-width:52%;flex:none}
 .kft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 16px;background:light-dark(#F7F8FB,#141A46);border-top:1px solid var(--line);margin-top:auto}
 .kft small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kin{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #C9CDDC;color:#8A8DA6;font:700 10px/13px var(--f);text-align:center;cursor:help}
@@ -1210,6 +1211,23 @@ body.editing #gantt .bar::before{left:5px}
 .disc .rows{font-size:12px;margin-top:6px;padding-top:6px}
 .disc .rows>div{padding:1px 0}
 @media(max-width:900px){.hero{padding:44px 20px 22px}}
+
+/* v27 centered, larger campaign logo */
+.side .brand{display:flex;justify-content:center;padding:6px 0 10px}
+.side .cl{max-width:172px;width:100%}
+.side::before{background:radial-gradient(90% 100% at 50% 0%,rgba(254,80,0,.1),transparent 70%)}
+@media(max-height:760px){.side .cl{max-width:140px}}
+@media(max-width:900px){.side .brand{padding:0;justify-content:flex-start}.side .cl{max-width:72px}}
+
+/* v28 publish */
+.pubb{display:inline-flex;align-items:center;gap:7px}
+.pubx{width:min(580px,100%)}
+.pbox{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:light-dark(#FAFBFD,#12183F)}
+.pbox>div:first-child{display:flex;flex-direction:column;gap:2px}.pbox small{color:var(--mut);font-size:12.5px}
+.pvn{margin:0;font-size:12.5px;color:var(--mut)}
+.chk1{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px;font-size:13px}.chk1 input{width:18px!important;height:18px;min-height:0;padding:0;flex:none;margin:0;accent-color:#FE5000}
+.pst{font:500 12.5px var(--f);color:var(--mut)}.pst.ok{color:#00894F}.pst.er{color:#C93A3A}.pst a{color:inherit}
+@media(max-width:900px){.pubb span{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1225,7 +1243,7 @@ body.editing #gantt .bar::before{left:5px}
 <main>
  <div class="top">
   <div class="tl"><h1 id="pt"></h1><p id="ps"></p></div>
-  <div class="chips"><button class="chip cbtn" id="campBtn" title=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span data-t="range"></span><svg class="pen" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><span class="chip st" id="stChip">PLANNED</span><button class="btn dk edt edg" data-go="budget"></button></div>
+  <div class="chips"><button class="chip cbtn" id="campBtn" title=""><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span data-t="range"></span><svg class="pen" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><span class="chip st" id="stChip">PLANNED</span><button class="btn pubb" id="pubBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span id="pubT"></span></button><button class="btn dk edt edg" data-go="budget"></button></div>
  </div>
 
  <!-- OVERVIEW -->
@@ -1245,7 +1263,7 @@ body.editing #gantt .bar::before{left:5px}
      </div>
      <div class="disc">
       <div class="t" data-t="discT"></div>
-      <div class="v" id="dTot">$13,000</div>
+      <div class="v" id="dTot">$13,300</div>
       <div class="rows" id="dRows"></div>
      </div>
     </div>
@@ -1408,12 +1426,16 @@ body.editing #gantt .bar::before{left:5px}
 </script>
 <script>
 {
+const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const SKEYS=['ny27-plan','ny27-cal','ny27-check','ny27-camp'];
+let SEED=null;try{SEED=JSON.parse(document.getElementById('seed').textContent)}catch(e){}
+try{if(SEED&&SEED.v&&localStorage.getItem('ny27-seedv')!==SEED.v){SKEYS.forEach(k=>{const v=SEED.data&&SEED.data[k];if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)});localStorage.setItem('ny27-seedv',SEED.v)}}catch(e){}
 let LANG='ka';try{LANG=localStorage.getItem('ny27-lang')||'ka'}catch(e){}
 const EN=()=>LANG==='en';
 const tx=a=>typeof a==='function'?tx(a()):Array.isArray(a)?a[EN()?1:0]:(a||'');
 const T=(ka,en)=>EN()?en:ka;
-let D0=new Date(2026,11,14), DAYS=37;const BASE=13000;
-let CAMP0={s:'2026-12-14',e:'2027-01-19'},CAMP={...CAMP0};
+let D0=new Date(2026,11,14), DAYS=37;const BASE=13300;
+let CAMP0={s:'2026-12-17',e:'2026-12-31'},CAMP={...CAMP0};
 try{const c=JSON.parse(localStorage.getItem('ny27-camp')||'null');if(c&&c.s&&c.e&&c.s<=c.e)CAMP=c}catch(e){}
 function setCampDates(){const [a,b,c]=CAMP.s.split('-').map(Number),[x,y,z]=CAMP.e.split('-').map(Number);D0=new Date(a,b-1,c);DAYS=Math.round((new Date(x,y-1,z)-D0)/864e5)+1}
 setCampDates();
@@ -1444,13 +1466,13 @@ const S={
  bH:['ბიუჯეტის განაწილება','Budget allocation'],bP:()=>[`მთავარი ვიდეო ${MVD} დღე მუშაობს: პირველი ${LD} დღე მაქსიმალური ბიუჯეტით, შემდეგ შენარჩუნება. დანარჩენი — გაშლებზე.`,`The main video runs for ${MVD} days: ${LD} days at maximum budget, then sustain. The rest goes on the rollouts.`],
  scQ:()=>[`რამდენი დავხარჯოთ პირველ ${LD} დღეში?`,`How much do we spend in the first ${LD} days?`],scHint:['გადაათრიეთ ზოლი ან აირჩიეთ ვარიანტი — შედეგები მაშინვე შეიცვლება','Drag the bar or pick an option: the results update instantly'],scTot:['ჯამი','Total'],
  adsH:['რეკლამები','Ads'],ctH:['გაშლების კონტენტი','Rollout content'],ctS:['რამდენი ერთეული უნდა გავაძლიეროთ თითო რეკლამით. კალენდარში „ფასიანი გაძლიერების“ სია აქედან ივსება.','How many pieces each ad will boost. The calendar’s “Paid boost” list is filled from here.'],msL:['მაილსტოუნი','Milestone'],tdL:['დღეს','Today'],calS:['კონტენტის კალენდარი: რა, სად და როდის გამოდის. გადაათრიეთ პოსტი სხვა დღეზე, დააჭირეთ — რედაქტირებისთვის.','Content calendar: what goes out, where and when. Drag a post to another day, click it to edit.'],paceH:['ბიუჯეტი პლატფორმებზე','Budget by platform'],phH:['ბიუჯეტის ეტაპები','Budget phases'],toBud:['ბიუჯეტი →','Budget →'],ckH:['ჩექფოინთები','Checkpoints'],ovS:['საახალწლო კამპანიის შეჯამება: ბიუჯეტი, შედეგები და შემდეგი ნაბიჯები.','New Year campaign summary: budget, results and next steps.'],navMain:['მენიუ','Menu'],navKnow:['ცოდნა','Resources'],calH:['კალენდარი','Calendar'],
- rP:['6 ეტაპი — მზადებიდან კომუნიკაციის დასრულებამდე.','6 phases, from preparation to the end of communication.'],
+ rP:()=>{const n=PH.filter(p=>!p.off).length;return [`${n} ეტაპი — მზადებიდან კომუნიკაციის დასრულებამდე.`,`${n} phases, from preparation to the end of communication.`]},
  cH:['კრეატივები და გაშლები','Creatives and rollouts'],cP:['25 გაშლა კალენდრიდან. თითოეულზე ჩანს არხი, ვინ ამზადებს, გამოქვეყნების დღეები და რომელი ფასიანი რეკლამა აძლიერებს.','25 rollouts from the calendar, each with its channel, who makes it, publishing dates and the paid ad that boosts it.'],
  tH:['რჩევები','Recommendations'],tP:['რას გირჩევთ, რომ ბიუჯეტმა მაქსიმალური შედეგი მოიტანოს — და რა უნდა გადავწყვიტოთ გაშვებამდე.','How to get the most out of the budget, and what we need to decide before launch.'],
- sc3H:['სამი ვარიანტი განსახილველად','Three options to discuss'],sc3Sub:['იგივე $13,000, განსხვავებული launch-ის წილით. „რეკომენდებული“ ამ გეგმის საფუძველია.','The same $13,000 with a different launch share. "Recommended" is the basis of this plan.'],
+ sc3H:['სამი ვარიანტი განსახილველად','Three options to discuss'],sc3Sub:['იგივე $13,300, განსხვავებული launch-ის წილით. „რეკომენდებული“ ამ გეგმის საფუძველია.','The same $13,300 with a different launch share. "Recommended" is the basis of this plan.'],
  sc3Why:['რატომ 54%: „თანაბარი“ ჯამში ოდნავ მეტ ნახვას იძლევა, რადგან გრძელვადიანი რეკლამები იაფია, მაგრამ launch-ის „აფეთქება“ — ერთდროულად დიდი reach პირველ დღეებში — სუსტდება. „მაქსიმალურზე“ launch-ში სიხშირე მატულობს, გაშლებისა და ახალი წლის პიკისთვის კი ბიუჯეტი მცირდება. 54% ორივეს აბალანსებს.','Why 54%: "Even" gives slightly more views in total because long-running ads are cheaper, but the launch burst (a big reach in the first days) gets weaker. "Maximum" raises launch frequency and leaves less for the rollouts and the New Year peak. 54% balances the two.'],
  todoH:['გადასაწყვეტია გაშვებამდე','To decide before launch'],gH:['ტერმინები','Glossary'],gP:['მოკლე განმარტებები მათთვის, ვინც ყოველდღე რეკლამის კაბინეტში არ მუშაობს.','Short definitions for anyone who doesn’t work in an ads manager every day.']};
-function applyStatic(){document.documentElement.lang=LANG;document.title=T('ახალი წელი 2027 — მედია ფლენი','New Year 2027 — Media plan');
+function applyStatic(){if(typeof renderPubBtn==='function')renderPubBtn();document.documentElement.lang=LANG;document.title=T('ახალი წელი 2027 — მედია ფლენი','New Year 2027 — Media plan');
  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=tx(S[e.dataset.t]));
  document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.setAttribute('aria-pressed',b.dataset.l===LANG)})}
 
@@ -1464,25 +1486,24 @@ const fb=(sh,cpm,o)=>({n:'Facebook',sh,cpm,...o}),ig=(sh,cpm,o)=>({n:'Instagram'
 const yt=(m)=>[{n:MVN,sh:m,cpm:4,cpr:.012},...[1,2,3].map(i=>({n:PRN(i),sh:(1-m)/3,cpm:3.5,cpr:.01}))];
 // g: L = main video launch, S = main video sustain, R = rollouts
 const LINES=[
- {id:1,g:'L',p:'Meta',o:'aw',cr:MVN,s:'2026-12-14',e:'2026-12-17',b:2800,subs:[fb(.55,.45,{freq:2.2}),ig(.45,1.5,{freq:2})]},
- {id:2,g:'L',p:'Meta',o:'vv',cr:MVN,s:'2026-12-14',e:'2026-12-17',b:1600,subs:[fb(.5,1.8,{cpr:.006}),ig(.5,2.6,{cpr:.01})]},
- {id:3,g:'L',p:'Meta',o:'in',cr:MVN,s:'2026-12-14',e:'2026-12-17',b:800,subs:[fb(.5,2.6,{cpr:.025}),ig(.5,2.8,{cpr:.035})]},
- {id:4,g:'L',p:'YouTube',o:'vv',cr:['მთავარი ვიდეო + 3 პრეროლი','Main video + 3 prerolls'],s:'2026-12-14',e:'2026-12-17',b:1800,subs:yt(.4)},
- {id:5,g:'S',p:'Meta',o:'vv',cr:MVN,s:'2026-12-18',e:'2026-12-27',b:500,subs:[fb(.5,1.8,{cpr:.006}),ig(.5,2.6,{cpr:.01})]},
- {id:6,g:'S',p:'Meta',o:'vv',cr:['პრეროლი 1 (Reels)','Preroll 1 (Reels)'],s:'2026-12-18',e:'2026-12-27',b:300,subs:[fb(.3,1.8,{cpr:.006}),ig(.7,2.6,{cpr:.01})]},
- {id:7,g:'S',p:'YouTube',o:'vv',cr:['მთავარი ვიდეო + 3 პრეროლი','Main video + 3 prerolls'],s:'2026-12-18',e:'2026-12-27',b:700,subs:yt(.25)},
- {id:8,g:'R',p:'Meta',o:'aw',cr:['Key visual','Key visual'],s:'2026-12-28',e:'2026-12-31',b:400,subs:[fb(.55,.5,{freq:2}),ig(.45,1.6,{freq:1.8})]},
- {id:9,g:'R',p:'Meta',o:'vv',cr:['ინფლუენსერების რილსები','Influencer reels'],s:'2026-12-16',e:'2027-01-01',b:1400,subs:[fb(.3,1.8,{cpr:.006}),ig(.7,2.6,{cpr:.01})]},
- {id:10,g:'R',p:'TikTok',o:'vv',cr:['TikTok-ები (Spark Ads)','TikToks (Spark Ads)'],s:'2026-12-15',e:'2027-01-13',b:900,cpm:1.8,cpr:.005},
- {id:11,g:'R',p:'Meta',o:'in',cr:['How-to, მიმები, ASMR, AI','How-to, memes, ASMR, AI'],s:'2026-12-15',e:'2027-01-06',b:700,subs:[fb(.5,2.6,{cpr:.025}),ig(.5,2.8,{cpr:.035})]},
- {id:12,g:'R',p:'Meta',o:'in',cr:['სტატუსი — კონკურსი','Status post contest'],s:'2026-12-28',e:'2026-12-30',b:200,subs:[fb(1,2.6,{cpr:.02})]},
- {id:13,g:'R',p:'Meta',o:'aw',cr:['მილოცვა + შობა','Greeting + Christmas'],s:'2026-12-31',e:'2027-01-07',b:500,subs:[fb(.55,.45,{freq:2}),ig(.45,1.5,{freq:2})]},
- {id:14,g:'R',p:'Meta',o:'vv',cr:['გუნდები საჩუქრად + ფინალი','Snowball gifts + finale'],s:'2027-01-04',e:'2027-01-19',b:400,subs:[fb(.4,1.8,{cpr:.006}),ig(.6,2.6,{cpr:.01})]}];
+ {id:1,g:'L',p:'Meta',o:'aw',cr:MVN,s:'2026-12-17',e:'2026-12-21',b:1500,subs:[fb(.55,.45,{freq:2.2}),ig(.45,1.5,{freq:2})]},
+ {id:2,g:'L',p:'Meta',o:'vv',cr:MVN,s:'2026-12-17',e:'2026-12-21',b:1500,subs:[fb(.5,1.8,{cpr:.006}),ig(.5,2.6,{cpr:.01})]},
+ {id:3,g:'L',p:'Meta',o:'in',cr:MVN,s:'2026-12-17',e:'2026-12-21',b:1500,subs:[fb(.5,2.6,{cpr:.025}),ig(.5,2.8,{cpr:.035})]},
+ {id:4,g:'L',p:'YouTube',o:'vv',cr:['მთავარი ვიდეო + 3 პრეროლი','Main video + 3 prerolls'],s:'2026-12-17',e:'2026-12-21',b:2100,subs:yt(.4)},
+ {id:5,g:'S',p:'Meta',o:'vv',cr:MVN,s:'2026-12-31',e:'2026-12-31',b:400,subs:[fb(.5,1.8,{cpr:.006}),ig(.5,2.6,{cpr:.01})]},
+ {id:6,g:'S',p:'Meta',o:'vv',cr:['პრეროლი 1 (Reels)','Preroll 1 (Reels)'],s:'2026-12-31',e:'2026-12-31',b:400,subs:[fb(.3,1.8,{cpr:.006}),ig(.7,2.6,{cpr:.01})]},
+ {id:7,g:'S',p:'YouTube',o:'vv',cr:['მთავარი ვიდეო + 3 პრეროლი','Main video + 3 prerolls'],s:'2026-12-31',e:'2026-12-31',b:400,subs:yt(.25)},
+ {id:8,g:'R',p:'Meta',o:'aw',cr:['Key visual','Key visual'],s:'2026-12-31',e:'2026-12-31',b:400,subs:[fb(.55,.5,{freq:2}),ig(.45,1.6,{freq:1.8})]},
+ {id:9,g:'R',p:'Meta',o:'vv',cr:['ინფლუენსერების რილსები','Influencer reels'],s:'2026-12-19',e:'2026-12-31',b:1200,subs:[fb(.3,1.8,{cpr:.006}),ig(.7,2.6,{cpr:.01})]},
+ {id:11,g:'R',p:'Meta',o:'in',cr:['How-to, მიმები, ASMR, AI','How-to, memes, ASMR, AI'],s:'2026-12-18',e:'2026-12-31',b:2700,subs:[fb(.5,2.6,{cpr:.025}),ig(.5,2.8,{cpr:.035})]},
+ {id:12,g:'R',p:'Meta',o:'in',cr:['სტატუსი — კონკურსი','Status post contest'],s:'2026-12-31',e:'2026-12-31',b:400,subs:[fb(1,2.6,{cpr:.02})]},
+ {id:13,g:'R',p:'Meta',o:'aw',cr:['მილოცვა + შობა','Greeting + Christmas'],s:'2026-12-31',e:'2026-12-31',b:400,subs:[fb(.55,.45,{freq:2}),ig(.45,1.5,{freq:2})]},
+ {id:14,g:'R',p:'Meta',o:'in',cr:['Teaser - მთავარი ვიდეო','Teaser: main video'],s:'2026-12-19',e:'2026-12-19',b:400,subs:[fb(.5,2.6,{cpr:.025}),ig(.5,2.8,{cpr:.035})]}];
 const GN={get L(){return [`მთავარი ვიდეო · პირველი ${LD} დღე`,`Main video · first ${LD} days`]},S:['მთავარი ვიდეო · შენარჩუნება','Main video · sustain'],R:['გაშლები','Rollouts']};
 const isMV=g=>g!=='R';
 const B0={L:LINES.filter(l=>l.g==='L').reduce((a,l)=>a+l.b,0)};B0.O=BASE-B0.L;
-const RECS=B0.L/BASE*100,REC=Math.round(RECS);
-let T0=BASE,SH=RECS;
+const RECS=7000/13000*100,REC=Math.round(RECS);
+let T0=BASE,SH=B0.L/BASE*100;
 const snap=()=>JSON.parse(JSON.stringify(LINES));
 let ORIG=JSON.stringify(snap());
 let EDIT=false;
@@ -1607,7 +1628,7 @@ function render(){syncDates();renderStatus();applyStatic();const L=calc(),t=tot(
   const dly=f=>{const a=Array(DAYS).fill(0);L.forEach(l=>{const v=f(l);if(!v)return;for(let i=di(l.s);i<=di(l.e);i++)if(a[i]!==undefined)a[i]+=v/l.days});return a};
   const dlyP=()=>{const a=Array(DAYS).fill(0);EV.forEach(e=>{const i=di(e.d);if(i>=0&&i<DAYS)a[i]++});return a};
   const DS={im:dly(l=>l.im),vv:dly(l=>l.o==='vv'?l.res:0),in:dly(l=>l.o==='in'?l.res:0),po:dlyP()};
-  const dots=(a,c,hero)=>{const B=2,n=Math.ceil(a.length/B),v=[...Array(n)].map((_,k)=>a.slice(k*B,k*B+B).reduce((x,y)=>x+y,0)),mx=Math.max(...v)||1,R=7,g=7,cut=Math.floor(Math.max(-1,tdi)/B);
+  const dots=(a,c,hero)=>{const B=a.length>24?2:1,n=Math.ceil(a.length/B),v=[...Array(n)].map((_,k)=>a.slice(k*B,k*B+B).reduce((x,y)=>x+y,0)),mx=Math.max(...v)||1,R=7,g=7,cut=Math.floor(Math.max(-1,tdi)/B);
    let o='';v.forEach((x,k)=>{const h=Math.max(1,Math.round(Math.sqrt(x/mx)*R));for(let r=0;r<R;r++){const on=r<h;o+=`<circle cx="${k*g+3}" cy="${(R-1-r)*g+3}" r="2.4" fill="${on?(hero?(k<=cut?'#FE5000':'#fff'):c):(hero?'#fff':c)}" opacity="${on?(k<=cut?1:(hero?.55:.35)):(hero?.07:.07)}"/>`}});
    return `<svg class="kdots" viewBox="0 0 ${n*g} ${R*g}" aria-hidden="true">${o}</svg>`};
   const INF={im:T('ჩვენებების მოსალოდნელი რაოდენობა ყველა რეკლამიდან (CPM-ის მიხედვით). წერტილები — ყოველი 2 დღე; მკვეთრი — უკვე გასული დღეები.','Expected impressions from all ads (based on CPM). Dots: every 2 days; solid ones are days already past.'),vv:T('ThruPlay / 15 წამიანი ნახვები ვიდეო ნახვების მიზნის რეკლამებიდან.','ThruPlay / 15-second views from video-view ads.'),in:T('ლაიქები, კომენტარები და გაზიარებები ინტერაქციის მიზნის რეკლამებიდან.','Likes, comments and shares from engagement ads.'),po:T('კალენდრის პოსტები: გამოქვეყნებული / სულ.','Calendar posts: published / total.')};
@@ -1664,7 +1685,7 @@ function renderScen(t,t0){const s=Math.round(SH);
  renderPresets()}
 const PRE=()=>[[T('თანაბარი','Even'),42],[T('რეკომენდებული','Recommended'),RECS],[T('მაქსიმალური','Maximum'),62]];
 function renderPresets(){$('pres').innerHTML=`<span class="sc" style="left:0">35%</span><span class="sc" style="left:100%">70%</span>`+PRE().map(([n,v],k)=>`<button class="${Math.round(SH)===Math.round(v)?'on ':''}${k===1?'rec':''}" style="left:${(v-35)/35*100}%" data-s="${v}"><b>${Math.round(v)}%</b>${n}</button>`).join('')+(T0!==BASE||Math.round(SH)!==REC?`<button class="rs" data-r="1">↺ ${T('დაბრუნება','Reset')}</button>`:'')}
-$('pres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){T0=BASE;$('inT').value=BASE;SH=RECS}else SH=+b.dataset.s;render();renderTips()});
+$('pres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){T0=BASE;$('inT').value=BASE;SH=B0.L/BASE*100}else SH=+b.dataset.s;render();renderTips()});
 $('inS').addEventListener('input',e=>{let v=+e.target.value;v=Math.min(70,Math.max(35,v));const sn=PRE().map(p=>p[1]).find(p=>Math.abs(p-v)<=1.2);if(sn!==undefined)v=sn;e.target.value=Math.round(v);SH=v;render()});
 $('inS').addEventListener('change',renderTips);
 $('inT').addEventListener('input',e=>{const v=+e.target.value;if(v>=1000){T0=v;render();renderTips()}});
@@ -1714,39 +1735,40 @@ const PH=[{n:['მზადება','Preparation'],s:'2026-12-07',e:'2026-12-1
 let PHF=null;
 const ovl=(s1,e1,s2,e2)=>!(e1<s2||e2<s1);
 function renderPhases(L){const a=daily(L);
- $('phs').innerHTML=PH.map((p,i)=>{let b=0;for(let k=Math.max(0,di(p.s));k<=di(p.e);k++)if(a[k])b+=a[k].m+a[k].r;const dd=di(p.e)-di(p.s)+1;
+ $('phs').innerHTML=PH.map((p,i)=>{if(p.off)return '';let b=0;for(let k=Math.max(0,di(p.s));k<=di(p.e);k++)if(a[k])b+=a[k].m+a[k].r;const dd=di(p.e)-di(p.s)+1;
   return `<button class="px${PHF===i?' sel':''}${PHF!==null&&PHF!==i?' dim':''}" style="--c:${p.c};flex-grow:${dd}" data-ph="${i}" aria-pressed="${PHF===i}" title="${p.it.map(x=>tx(x)).join(' · ')}"><span class="pn">${tx(p.n)}</span><span class="pd">${fds(p.s)} – ${fds(p.e)}</span><span class="pb">${b?money(b):'<em style="margin:0">'+T('ბიუჯეტის გარეშე','No budget')+'</em>'}${b?`<em>${Math.round(b/T0*100)}%</em>`:''}</span></button>`}).join('')+`<div class="phh">${PHF===null?T('დააჭირეთ ფაზას — გრაფიკი მხოლოდ მის რეკლამებს აჩვენებს','Click a phase to show only its ads'):T('ფილტრის მოსახსნელად დააჭირეთ ისევ','Click again to clear the filter')}</div>`}
 $('phs').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;const i=+b.dataset.ph;PHF=PHF===i?null:i;renderPhases(calc());drawGantt()});
 
 /* creatives (from the campaign calendar) */
 const ORG=['ორგანული','Organic'];
 const CR=[
- [1,['კომერციული / ე-კომერცია','Commercial / e-commerce'],null,['Meta, ვებსაიტი, Google','Meta, website, Google'],'in',['2026-12-14'],null,'Not Started',['ცალკე performance ბიუჯეტით (ამ $13,000-ში არ შედის)','Separate performance budget (not in the $13,000)']],
+ [1,['კომერციული / ე-კომერცია','Commercial / e-commerce'],null,['Meta, ვებსაიტი, Google','Meta, website, Google'],'in',['2026-12-14'],null,'Not Started',['ცალკე performance ბიუჯეტით (ამ $13,300-ში არ შედის)','Separate performance budget (not in the $13,300)']],
  [2,['FB cover','FB cover'],null,['Facebook','Facebook'],'out',['2026-12-14'],null,'Not Started',ORG],
  [3,['Key visual','Key visual'],['ახალი წლის პიკზე (28–31 დეკ) Meta-ზე ძლიერდება','Boosted on Meta at the New Year peak (28–31 Dec)'],['Instagram, Meta','Instagram, Meta'],'out',['2026-12-14'],'8','Not Started'],
- [4,['პრეროლები','Prerolls'],['3 პრეროლი: სამივე YouTube-ზე, ერთი (იგივე ჭრა ან რილსი) Meta-ზეც','3 prerolls: all three on YouTube, one (the same cut or a reel) also on Meta'],['YouTube, Meta','YouTube, Meta'],'out',['2026-12-14'],'4, 6, 7','Not Started'],
- [5,['მთავარი ვიდეო','Main video'],['კამპანიის ცენტრი. 14–17 დეკ — მაქსიმალური ბიუჯეტი, 18–27 დეკ — შენარჩუნება (სულ 2 კვირა)','The heart of the campaign: 14–17 Dec at maximum budget, 18–27 Dec sustain (2 weeks in total)'],['Meta, YouTube','Meta, YouTube'],'out',['2026-12-14'],'1–5, 7','Not Started'],
+ [4,['პრეროლები','Prerolls'],['3 პრეროლი: სამივე YouTube-ზე, ერთი (იგივე ჭრა ან რილსი) Meta-ზეც','3 prerolls: all three on YouTube, one (the same cut or a reel) also on Meta'],['YouTube, Meta','YouTube, Meta'],'out',['2026-12-17'],'4, 6, 7','Not Started'],
+ [5,['მთავარი ვიდეო','Main video'],['კამპანიის ცენტრი. 14–17 დეკ — მაქსიმალური ბიუჯეტი, 18–27 დეკ — შენარჩუნება (სულ 2 კვირა)','The heart of the campaign: 14–17 Dec at maximum budget, 18–27 Dec sustain (2 weeks in total)'],['Meta, YouTube','Meta, YouTube'],'out',['2026-12-17'],'1–5, 7','Not Started'],
  ['',['BTS ფოტო კოლაჟი','BTS photo collage'],null,['Meta','Meta'],'out',['2026-12-18'],null,'In Progress',ORG],
- [6,['How to guides','How-to guides'],['4 სტატიკური პოსტი: გუნდის გაკეთება, საჩუქრის გახსნა, მეკვლეობა, ახალი წლის გაცვეთილი ფრაზები','4 static posts: making a snowball, opening a gift, first-footing (mekvle), worn-out New Year phrases'],['FB, IG — სტატიკური','FB, IG — static'],'out',['2026-12-15','2026-12-17','2026-12-21','2026-12-23'],'11','Not Started'],
+ [6,['How to guides','How-to guides'],['4 სტატიკური პოსტი: გუნდის გაკეთება, საჩუქრის გახსნა, მეკვლეობა, ახალი წლის გაცვეთილი ფრაზები','4 static posts: making a snowball, opening a gift, first-footing (mekvle), worn-out New Year phrases'],['FB, IG — სტატიკური','FB, IG — static'],'out',['2026-12-18','2026-12-19','2026-12-21','2026-12-23'],'11','Not Started'],
  [7,['უთოვლო თოვლში მოქცევის წესები — საბას ვიდეო','Rules for snow without snow — Saba’s video'],['რილსი ქვიქთან ერთად, ტელემარკეტინგის აბსურდული ჟანრი: გუნდაობა, თოვლის ბაბუა, არ ასრიალება, ციგა/თხილამური','A reel with Quick in an absurd telemarketing style: snowball fights, building a snowman, not slipping, sledging or skiing'],['Reels','Reels'],'out',['2026-12-25'],'9','Not Started'],
- [8,['ზოგადი / კამპანიის GIF მიმები','General / campaign GIF memes'],['4 მიმი ზოგადი ვიზუალებით + 4 მიმი GIF-ით','4 memes with general visuals + 4 GIF memes'],['FB, IG','FB, IG'],'out',['2026-12-16','2026-12-18','2026-12-22','2026-12-24','2026-12-28','2026-12-30','2027-01-04','2027-01-06'],'11','Not Started'],
- [9,['გუნდაობა ყველას უნდა — TikTok','Everyone wants a snowball fight — TikTok'],['კომპილაცია გუნდაობის სცენით, მინიმუმ 5 ინფლუენსერით','A compilation of a snowball-fight scene with at least 5 influencers'],['TikTok','TikTok'],'out',['2026-12-25'],'10','Not Started'],
- [10,['საახალწლო ASMR','New Year ASMR'],['3 Spotify-პლეილისტისმაგვარი ვიზუალის კოლაჟი: სიარული, სირბილი, ნელი სიარული','A collage of 3 Spotify-playlist-style visuals: walking, running, slow walking'],['FB, IG','FB, IG'],'out',['2026-12-15'],'11','Not Started'],
- [11,['გუნდები საჩუქრად','Snowballs as a gift'],['1 პაროდიული რილსი — როგორ დამზადდა; 3 რილსი ინფლუენსერებთან (სასურველია ბავშვიანი), ვისაც ვუგზავნით ხელოვნური გუნდის სათამაშოს','1 parody reel on how it was made; 3 reels with influencers (ideally parents) who receive an instant-snow toy'],['Reels','Reels'],'in',['2027-01-04','2027-01-05','2027-01-06','2027-01-08'],'14','Not Started'],
+ [8,['ზოგადი / კამპანიის GIF მიმები','General / campaign GIF memes'],['4 მიმი ზოგადი ვიზუალებით + 4 მიმი GIF-ით','4 memes with general visuals + 4 GIF memes'],['FB, IG','FB, IG'],'out',['2026-12-18','2026-12-19','2026-12-22','2026-12-24','2026-12-28','2026-12-30','2027-01-04','2027-01-06'],'11','Not Started'],
+ [9,['გუნდაობა ყველას უნდა — TikTok','Everyone wants a snowball fight — TikTok'],['კომპილაცია გუნდაობის სცენით, მინიმუმ 5 ინფლუენსერით','A compilation of a snowball-fight scene with at least 5 influencers'],['TikTok','TikTok'],'out',['2026-12-25'],'','Not Started'],
+ [10,['საახალწლო ASMR','New Year ASMR'],['3 Spotify-პლეილისტისმაგვარი ვიზუალის კოლაჟი: სიარული, სირბილი, ნელი სიარული','A collage of 3 Spotify-playlist-style visuals: walking, running, slow walking'],['FB, IG','FB, IG'],'out',['2026-12-19'],'11','Not Started'],
+ [11,['გუნდები საჩუქრად','Snowballs as a gift'],['1 პაროდიული რილსი — როგორ დამზადდა; 3 რილსი ინფლუენსერებთან (სასურველია ბავშვიანი), ვისაც ვუგზავნით ხელოვნური გუნდის სათამაშოს','1 parody reel on how it was made; 3 reels with influencers (ideally parents) who receive an instant-snow toy'],['Reels','Reels'],'in',['2027-01-04','2027-01-05','2027-01-06','2027-01-08'],'','Not Started'],
  [12,['ხოსეს ვირტუალური გუნდაობა','José’s virtual snowball fight'],['სცენარს თავად შემოგვთავაზებს; იდეა — ფეიქ გეიმინგ სამყაროში გუნდაობა','He proposes the script; one idea is a snowball fight in a fake gaming world'],['Reels','Reels'],'in',['2026-12-21'],'9','Not Started'],
  [13,['უთოვლობა სკეჩი','No-snow sketch'],['სასაცილო ინფლუენსერის სკეჩი — თოვლში აქტივობების „ტრენინგი“ (შმებრო, თორნიკე)','A comedy influencer sketch: a "training" in snow activities (Shmebro, Tornike)'],['Reels','Reels'],'in',['2026-12-23'],'9','Not Started'],
  [14,['სტატუსი','Status post'],['დეას სტატუსი — კომენტარების აქტიურობით ადმინი არჩევს გამარჯვებულს, 3 პატარა საჩუქარი','Dea’s status post: the admin picks a winner by comment activity, 3 small gifts'],['Facebook','Facebook'],'in',['2026-12-28','2026-12-30'],'12','Not Started',['28 დეკ — სტატუსი, 30 დეკ — გამარჯვებული','28 Dec post, 30 Dec winner']],
- [15,['ქვიქის 5 TikTok','Quick’s 5 TikToks'],['ახალი წლის თემატიკის ტიკტოკები მთელი თვის განმავლობაში (საბას გარდა)','New Year themed TikToks throughout the month (besides Saba’s)'],['TikTok','TikTok'],'in',['2026-12-15','2026-12-18','2026-12-25','2026-12-31','2027-01-08','2027-01-13'],'10','Not Started'],
- [16,['ანამარიას რილსი','Anamaria’s reel'],['საახალწლო ვიდეო','New Year video'],['Reels','Reels'],'in',['2026-12-16'],'9','Not Started'],
- [17,['ზაალენდი','Zaalendi'],['სკუტერის ვიდეო','Scooter video'],['Reels','Reels'],'in',['2026-12-17'],'9','Not Started'],
+ [15,['ქვიქის 5 TikTok','Quick’s 5 TikToks'],['ახალი წლის თემატიკის ტიკტოკები მთელი თვის განმავლობაში (საბას გარდა)','New Year themed TikToks throughout the month (besides Saba’s)'],['TikTok','TikTok'],'in',['2026-12-15','2026-12-18','2026-12-25','2026-12-31','2027-01-08','2027-01-13'],'','Not Started'],
+ [16,['ანამარიას რილსი','Anamaria’s reel'],['საახალწლო ვიდეო','New Year video'],['Reels','Reels'],'in',['2026-12-19'],'9','Not Started'],
+ [17,['ზაალენდი','Zaalendi'],['სკუტერის ვიდეო','Scooter video'],['Reels','Reels'],'in',['2026-12-18'],'9','Not Started'],
  [18,['AI მოკლე ვიდეოები პროდუქტებზე','Short AI product videos'],['4 პროდუქტი','4 products'],['Reels','Reels'],'in',['2026-12-18','2026-12-22','2026-12-24','2026-12-28'],'11','Not Started'],
- [19,['ვინც მოვლენებს არ დაელოდა','Those who didn’t wait'],['1–2 ადამიანის მოკლე ისტორია, ვინც მოვლენებს არ დაელოდა და რაღაც სიგიჟე გააკეთა — ინდიგო, ძველით ახალი წელი','Short stories of 1–2 people who didn’t wait for things to happen and did something crazy (Indigo, Old New Year)'],['Reels','Reels'],'in',['2027-01-15'],'14','Not Started'],
+ [19,['ვინც მოვლენებს არ დაელოდა','Those who didn’t wait'],['1–2 ადამიანის მოკლე ისტორია, ვინც მოვლენებს არ დაელოდა და რაღაც სიგიჟე გააკეთა — ინდიგო, ძველით ახალი წელი','Short stories of 1–2 people who didn’t wait for things to happen and did something crazy (Indigo, Old New Year)'],['Reels','Reels'],'in',['2027-01-15'],'','Not Started'],
  [20,['GRWM','GRWM'],['GRWM ვიდეო, რომლის ბოლოს ინფლუენსერი უთოვლო ამინდში გადის — სასროლი არაფერია','A GRWM video that ends with the influencer stepping out into snowless weather with nothing to throw'],['Reels','Reels'],'in',['2026-12-24','2027-01-11'],'9','Not Started'],
  [21,['ცისკარი','Tsiskari'],['1 რილსი — „არ ველოდებით მოვლენებს“: გამოცდილების გაზიარება, გუნდაობა („ჩვენ თოვლი გვაქვს, თქვენ — არა“) + ექსკლუზიური კადრი, მაგ. ფიფქის ფოტო. საჭიროა ბრიფი','1 reel on "we don’t wait for things to happen": sharing the experience and a snowball fight ("we have snow, you don’t") + an exclusive shot, e.g. a snowflake photo. Needs a brief'],['Reels','Reels'],'in',['2026-12-29'],'9','Not Started'],
  [22,['თოვლის ფიფქების განსხვავებულობა','Every snowflake is different'],['Project 62 — 1 რილსი + 1 კოლაჟი','Project 62: 1 reel + 1 collage'],['Reels','Reels'],'in',['2026-12-31','2027-01-01'],'9','Not Started'],
  [23,['მიმი საჩუქარზე','Gift meme'],['„გაზუმერებული“ ცხენი','A "zoommerised" horse'],['Reels','Reels'],'—',['2026-12-30'],'11','Not Started'],
  [24,['ახალი წლის მილოცვა','New Year greeting'],['ვიდეო — ახალი წელი კუთხეების მიხედვით, სახალისო (Project 64)','Video: New Year across Georgia’s regions, fun (Project 64)'],['Video','Video'],'in',['2026-12-31'],'13','Not Started'],
- [25,['შობა','Christmas'],['ვიდეო — თამთა, ილუსტრატორი','Video by Tamta, illustrator'],['Video','Video'],'—',['2027-01-07'],'13','Not Started']];
+ [25,['შობა','Christmas'],['ვიდეო — თამთა, ილუსტრატორი','Video by Tamta, illustrator'],['Video','Video'],'—',['2027-01-07'],'','Not Started'],
+ ['',['Teaser - მთავარი ვიდეო','Teaser: main video'],null,['FB, IG, YouTube','FB, IG, YouTube'],'in',['2026-12-17'],'14','Published']];
 
 /* ===== content calendar ===== */
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1756,7 +1778,8 @@ const toCh=v=>{if(Array.isArray(v))return v.filter(c=>CHS[c]);const s=String(Arr
 const XL={"6": {"br": "4 სტატიკური პოსტი:\n\n1.გუნდის გაკეთება\n2.საჩუქრის გახსნა\n3.მეკვლეობა\n4. ახალი წლის გაცვეთილი ფრაზების/ჯოუქების თქმა (ჯერ სახლშ იდა მერე ვნახოთ, მომავალ წელს გნახავ და ა.შ)", "rf": []}, "7": {"br": "1 რილსი, რომელსაც ქვიქი გადაიღებს საბასთან ერთად - ტელემარკეტინგის ჟანრის ვიდეო\nდაახლოებით ამ აბსურდულ სტილში\n\n1. გუნდის გაკეთებასა და სროლას\n2. თოვლის ბაბუის აშენებას\n3. ფეხის არ ასრიალებას (მარილი ჰქონდეს თან და გზას იყრიდეს მაგალითად)\n4. ციგით სრიალს ან თხილამურებით სრიალს", "rf": ["https://www.youtube.com/watch?v=ZUG9qYTJMsI"]}, "8": {"br": "4 მიმი ან ჯენერალ ვიზუალებით\n4 მიმი გიფით", "rf": []}, "9": {"br": "1 ვიდეო კომპილაცია გუნდაობის სცენით, რომელშიც მინიმუმ 5 ინფლუენსერი იქნება ჩართული, თუმცა ფორმატი იქნება შემდეგნაირი:", "rf": ["https://www.tiktok.com/@marliemayes/video/7288807859666685230?_r=1&_t=ZS-9BukAkfuROr"]}, "10": {"br": "3 სპოტიფაის პლეილისტისმაგვარი ვიზუალისგან შემდგარი კოლაჟი: სიარული, სირბილი, უფრო ნელი სიარული (განსხვავებულ ტემპში)", "rf": ["https://open.spotify.com/show/1kDNr2CZz93sIeLqJHcOU0?si=bd9e36e5a292473a"]}, "11": {"br": "1 რილსი - რომელშიც ნაჩვენები და ახსნილია როგორ და რანაირად დამზადდა, პაროდია\n3 რილსი სხვადასხვა ინფლუსთან (სასურველია ბავშვიანთან), რომლებსაც ვუგზავნით ხელოვნურად გუნდის შექმნის სათამაშოს", "rf": ["https://jkatoys.com/products/instant-snow-station?utm_source=chatgpt.com", "https://www.amazon.com/clp/B07TNR7XLD", "https://www.amazon.com/clp/B0B9FBBGGJ"]}, "12": {"br": "სცენარი თავად შემოგვთავაზოს, თუმცა ერთი მიმართულება შეიძლება ის იყოს, ფეიქ გეიმინგ სამყაროში თითქოს გუნდაობს", "rf": ["https://www.instagram.com/reel/DfPYAaDIweX/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="]}, "13": {"br": "სასაცილო ინფლუენსერი, რომელიც გააკეთებს ზუსტად ამ სკეჩს, უბრალოდ გუნდაობაზე იქნება ეს ტრენინგი - ზოგადადა თვლში აქტივობების ინსტრუქცია - რამდენიმე ადამიანი თუ ეყოლება ამ სკეჩში, იქნება ტოპ \n\n(შმებრო)\n(თორნიკე)", "rf": []}, "14": {"br": "დეას სტატუსი, რომლის მიხედვითაც კომენტარებში აქტიურობიდან გამომდინარე, ადმინი შეარჩევს გამარჯვებულს და გადასცემს საჩუქარს - 3 პატარა საჩუქარი იყოს", "rf": []}, "15": {"br": "ახალი წლის თემატიკის ტიკტოკები მთელი თვის განმავლობაში", "rf": []}, "16": {"br": "საახალწლო ვიდეო", "rf": []}, "17": {"br": "სკუტერის ვიდეო", "rf": []}, "18": {"br": "4 PRODUCT", "rf": ["https://www.instagram.com/reels/DfTq4wCzUh5/"]}, "19": {"br": "1/2 ადამიანის მოკლე ისტორია ადამიანებზე, რომლებიც მოვლენებს არ დაელოდნენ ისე გააკეთეს რაღაც სიგიჟე - ინდიგო  ძველით ახალი წელი და ახალი წელი", "rf": []}, "20": {"br": "grwm ვიდეო, რომლის ბოლოშიც უთოვლო ამინდში გავა ინფლუ არაფრის სასროლად", "rf": ["https://www.instagram.com/p/DgY_MtoG3bS/"]}, "21": {"br": "1 რილსი  - ბრიფია საჭირო ახალ წელზე, არ ველოდებით მოვლენებს - ერთ სული გვაქვს როდის გაგიზიარებთ გამოცდილებას და თან იგუნდაონ იღადაონ (ჩვენ თოვლი გვაქვს თქვენ არა)\n\nდა ერთ ფოტო ან ვიდეო ექსკლუზიური კადრი, ფიფქის ფოტო ან რამე მსგავსი", "rf": []}, "22": {"br": "project 62 - 1 რილსი 1 კოლაჟი", "rf": []}, "23": {"br": "ცხენი გაზუმერულებული", "rf": ["https://www.instagram.com/reels/DgidJJqvHbX/"]}, "24": {"br": "ვიდეო - ახალი წელი კუთხეების მიხედვით, სახალისოც - პროექტ 64", "rf": []}, "25": {"br": "ვიდეო - თამთა ილუსტრატორი", "rf": []}};
 const seedEv=()=>{const a=[];CR.forEach((c,k)=>c[5].forEach((d,i)=>a.push({id:'e'+k+'_'+i,g:'g'+k,n:String(c[0]||''),t:c[1],ds:c[2]||'',ch:toCh(Array.isArray(c[3])?c[3][1]:c[3]),h:c[4],ad:c[6]||'',st:c[7]||'Not Started',nt:c[8]||'',br:(XL[String(c[0])]||{}).br||'',rf:[...((XL[String(c[0])]||{}).rf||[])],em:'',d})));return a};
 function seedCt(arr){arr.forEach(l=>{if(l.ct!==undefined)return;l.ct=[];CR.forEach((c,k)=>{if(String(c[6])===String(l.id))l.ct.push({id:'g'+k,n:c[1],q:c[5].length})})})}
-{const oa=JSON.parse(ORIG);seedCt(oa);ORIG=JSON.stringify(oa);seedCt(LINES)}
+const fixCt=arr=>{const l9=arr.find(l=>l.id===9);if(l9&&l9.ct)l9.ct.forEach(c=>{if(c.id==='g20'||c.id==='g22')c.q=1})};
+{const oa=JSON.parse(ORIG);seedCt(oa);fixCt(oa);ORIG=JSON.stringify(oa);seedCt(LINES);fixCt(LINES)}
 const ctOf=(ad,ci)=>{const l=LINES.find(z=>String(z.id)===String(ad));return l&&l.ct?l.ct.find(c=>c.id===ci):null};
 const ANC={g4:'mv',g3:'pre'};
 const COLS={tomato:['#D50000','პომიდორი','Tomato'],flamingo:['#E67C73','ფლამინგო','Flamingo'],tangerine:['#F4511E','მანდარინი','Tangerine'],banana:['#F6BF26','ბანანი','Banana'],sage:['#33B679','სალბი','Sage'],basil:['#0B8043','რეჰანი','Basil'],peacock:['#039BE5','ფარშევანგი','Peacock'],blueberry:['#3F51B5','მოცვი','Blueberry'],lavender:['#7986CB','ლავანდა','Lavender'],grape:['#8E24AA','ყურძენი','Grape'],graphite:['#616161','გრაფიტი','Graphite']};
@@ -1871,7 +1894,7 @@ function drawGantt(){syncDates();const g=$('gantt'),L=calc(),pc=i=>(i/DAYS*100).
  const row=(nm,sm,inner,cls='',x='')=>`<div class="row ${cls}${x}"><div class="nm">${nm}${sm?`<small>${sm}</small>`:''}</div><div class="lane">${cls?(/hh|hms/.test(cls)?tod:''):bg+tod}${inner}</div></div>`;
  const mo=[];for(let i=0;i<DAYS;i++){const d=dOf(i);if(i===0||d.getDate()===1)mo.push({i,m:d.getMonth(),y:d.getFullYear()})}
  let h=row('','',mo.map((m,j)=>{const e=mo[j+1]?mo[j+1].i:DAYS;return `<div class="mo" style="left:${pc(m.i)};width:${pc(e-m.i)}">${MONF[LANG][m.m]} ${m.y}</div>`}).join(''),'hd hm');
- h+=row(`<span class="hn">${T('დღესასწაულები','Holidays')}</span>`,'',Object.keys(HOL).filter(k=>k!=='2026-12-31').map(k=>`<span class="hl" style="left:${pc(di(k)+.5)}">${tx(HOL[k])}</span>`).join(''),'hd hh');
+ h+=row(`<span class="hn">${T('დღესასწაულები','Holidays')}</span>`,'',Object.keys(HOL).filter(k=>k!=='2026-12-31'&&di(k)>=0&&di(k)<DAYS).map(k=>`<span class="hl" style="left:${pc(di(k)+.5)}">${tx(HOL[k])}</span>`).join(''),'hd hh');
  let ds='';for(let i=0;i<DAYS;i++){const d=dOf(i),k=key(d);ds+=`<span class="${HOL[k]?'h ':''}${isWE(d)?'w ':''}${i===ti?'t':''}${Math.abs(i-ti)===1?' nb':''}" style="left:${pc(i)};width:${pc(1)}" title="${fd(d)}${HOL[k]?' · '+tx(HOL[k]):''}"><i>${i===ti?T('დღეს ','Today ')+d.getDate():d.getDate()}</i></span>`}
  h+=row('','',ds,'hd hdy');
  {const MS=[['l1','Launch','Launch'],['c1','Checkpoint','Checkpoint'],['s2','ვიდეოს დასრულება','Video ends'],['n3','ახალი წელი','New Year'],['h1','შობა','Christmas'],['f1','ფინალი','Finale'],['f2','დასრულება','End']];
@@ -1944,7 +1967,7 @@ function syncDates(){const lb=LINES.filter(l=>l.g==='L'),mv=LINES.filter(l=>l.g!
  set('l1',MV.ls);set('l2',MV.ls);set('l3',MV.ls);set('c1',kAdd(MV.ls,2));set('s1',MV.ss);set('s2',MV.me);set('f2',CEK);set('r1',kAdd(CEK,2));
  const s2=CKL.find(x=>x[0]==='s2');if(s2){s2[3]=`მთავარი ვიდეოს დასრულება (${MVD} დღე)`;s2[4]=`Main video ends (${MVD} days)`}
  PH[0].s=kAdd(MV.ls,-7);PH[0].e=kAdd(MV.ls,-1);PH[1].s=MV.ls;PH[1].e=MV.le;PH[2].s=kAdd(MV.le,1);PH[2].e=PH[2].s>'2026-12-25'?PH[2].s:'2026-12-25';
- PH[3].s=kAdd(PH[2].e,1)>'2026-12-26'?kAdd(PH[2].e,1):'2026-12-26';if(PH[3].s>PH[3].e)PH[3].e=PH[3].s;PH[5].e=CEK;
+ PH[3].s=kAdd(PH[2].e,1)>'2026-12-26'?kAdd(PH[2].e,1):'2026-12-26';if(PH[3].s>PH[3].e)PH[3].e=PH[3].s;PH[5].e=CEK>PH[5].s?CEK:PH[5].s;PH.forEach(p=>p.off=p.s>CEK);if(PH[3].e>CEK)PH[3].e=CEK;
  PH[2].it[2]=[`მთავარი ვიდეოს შენარჩუნება ${fds(MV.me)}-მდე`,`Main video sustain until ${fds(MV.me)}`]}
 let BST='ph',CKALL=false;
 $('bsT').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;BST=b.dataset.b;$('bsT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.bsp').forEach(p=>p.hidden=p.dataset.bs!==BST)});
@@ -2098,7 +2121,7 @@ const TP=[['#FE5000','<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',['პირვე�
  ['#FE5000','<path d="M4 7h16M4 12h10M4 17h7"/>',['რეაქტიული რეზერვი','A reactive reserve'],['რეკლამა 9 (ინფლუენსერების რილსები, $1,400) გამოიყენეთ მოქნილად: რომელი რილსიც პირველ 24 საათში ორგანულად საუკეთესოა, ის გააძლიერეთ, დანარჩენი — ნაკლებად.','Use ad 9 (influencer reels, $1,400) flexibly: boost whichever reel performs best organically in its first 24 hours, and the others less.']],
  ['#0078FF','<path d="M9 11l3 3 8-8M20 12v7H4V5h11"/>',['კონკურსის წესები','Contest rules'],['სტატუსის კონკურსში მოითხოვეთ კომენტარი, არა გაზიარება — Meta-ს წესებით გაზიარების მოთხოვნა არ შეიძლება. წესები და გამარჯვებულის არჩევის პრინციპი პოსტშივე მიუთითეთ.','Ask for comments, not shares: Meta’s rules don’t allow requiring shares. State the rules and how the winner is chosen in the post itself.']],
  ['#FF4BD2','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',['რას ვზომავთ','What we measure'],['ThruPlay rate, 3 წმ → ThruPlay შეფარდება, Engagement rate, ფოლოუერების ზრდა, brand search („zoommer“ Google Trends-ში), კომენტარების განწყობა. ყველა ლინკზე UTM.','ThruPlay rate, 3-second to ThruPlay ratio, engagement rate, follower growth, brand search ("zoommer" in Google Trends), comment sentiment. UTM on every link.']]];
-const TD=[['კრეატივების წარმოების ბიუჯეტი (out house: მთავარი ვიდეო, key visual, პრეროლები, ინფლუენსერები) — ცალკე თუ ამ $13,000-დან?','Creative production budget (out house: main video, key visual, prerolls, influencers): separate, or from this $13,000?'],
+const TD=[['კრეატივების წარმოების ბიუჯეტი (out house: მთავარი ვიდეო, key visual, პრეროლები, ინფლუენსერები) — ცალკე თუ ამ $13,300-დან?','Creative production budget (out house: main video, key visual, prerolls, influencers): separate, or from this $13,300?'],
  ['ე-კომერციის / კომერციული ნაწილის performance ბიუჯეტი (Traffic / Sales) — გირჩევთ ცალკე, რომ ცნობადობის ბიუჯეტი არ შემცირდეს.','Performance budget for e-commerce / commercial (Traffic / Sales): we recommend keeping it separate so the awareness budget isn’t reduced.'],
  ['#23 „მიმი საჩუქარზე“ და #25 „შობა“ — in house თუ out house?','#23 "Gift meme" and #25 "Christmas": in house or out house?'],
  ['„ცისკარის“ რილსისთვის ბრიფი; „სტატუსის“ 3 საჩუქარი.','A brief for Tsiskari’s reel; the 3 gifts for the status contest.'],
@@ -2152,6 +2175,45 @@ const di2=(a,b)=>Math.round((day(a)-day(b))/864e5);
 $('campBtn').addEventListener('click',openCamp);
 
 renderAll();
+/* ===== publish: bake current data into the file (for GitHub Pages) ===== */
+function curState(){const d={};SKEYS.forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){d[k]=null}});return d}
+function bakedHtml(v){const seed=JSON.stringify({v,at:new Date().toISOString(),data:curState()}).replace(/</g,'\\u003c');
+ return SRC0.replace(/(<script type="application\/json" id="seed">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+seed+b)}
+const GHK='ny27-gh';
+function ghCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GHK)||'{}')}catch(e){}return Object.assign({owner:'matttetab',repo:'media-plans',branch:'main',path:'ny-campaign/index.html',token:''},c)}
+function b64utf8(str){const by=new TextEncoder().encode(str);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)}
+function renderPubBtn(){$('pubT').textContent=T('გამოქვეყნება','Publish')}
+function openPub(){const c=ghCfg(),fn=(c.path.split('/').pop()||'index.html');
+ const pv=SEED&&SEED.at?new Date(SEED.at):null;
+ $('mdl').innerHTML=`<form class="mbox pubx" id="pf" novalidate><div class="mh"><h3>${T('გამოქვეყნება ყველასთვის','Publish for everyone')}</h3><button type="button" class="ib" data-x aria-label="Close">×</button></div>
+  <p class="sub" style="margin:0">${T('თქვენი ცვლილებები (ბიუჯეტი, კალენდარი, ჩექფოინთები, თარიღები) ჯერ მხოლოდ ამ ბრაუზერშია. აქ ისინი ფაილში „ჩაიწერება“ — ვინც ფაილს ან GitHub-ის ლინკს გახსნის, ზუსტად ამას დაინახავს.','Your edits (budget, calendar, checkpoints, dates) live only in this browser. Here they are written into the file itself, so everyone who opens the file or the GitHub link sees exactly this.')}</p>
+  ${pv?`<p class="pvn">${T('ამ ფაილის ვერსია','This file’s version')}: <b>${pv.toLocaleDateString(LANG==='ka'?'ka-GE':'en-GB')} ${pv.toLocaleTimeString(LANG==='ka'?'ka-GE':'en-GB',{hour:'2-digit',minute:'2-digit'})}</b></p>`:''}
+  <div class="pbox"><div><b>${T('1. პირდაპირ GitHub-ზე შენახვა','1. Save straight to GitHub')}</b><small>${T('ფაილი რეპოზიტორიაში განახლდება; GitHub Pages ლინკი 1–2 წუთში ყველასთან შეიცვლება.','Updates the file in the repository; the GitHub Pages link changes for everyone in 1–2 minutes.')}</small></div>
+   <div class="r2"><label>${T('რეპოზიტორია','Repository')}<input name="repo" value="${esc(c.owner+'/'+c.repo)}" placeholder="owner/repo"></label><label>${T('ბრენჩი','Branch')}<input name="branch" value="${esc(c.branch)}"></label></div>
+   <label>${T('ფაილის გზა რეპოზიტორიაში','File path in the repository')}<input name="path" value="${esc(c.path)}" placeholder="ny-campaign.html ${T('ან','or')} ny-campaign/index.html"></label>
+   <label>GitHub token <small class="sub">(${T('Fine-grained, მხოლოდ ამ რეპოზიტორიაზე, Contents: Read and write','fine-grained, this repository only, Contents: Read and write')})</small><input name="token" type="password" autocomplete="off" value="${esc(c.token)}" placeholder="github_pat_…"></label>
+   <label class="chk1"><input type="checkbox" name="rem" ${c.token?'checked':''}> ${T('ტოკენის დამახსოვრება ამ კომპიუტერზე','Remember the token on this computer')}</label>
+   <div class="mf" style="margin:0"><span class="pst" id="pst"></span><span style="flex:1"></span><button type="button" class="btn on" data-gh>${T('GitHub-ზე შენახვა','Save to GitHub')}</button></div></div>
+  <div class="pbox"><div><b>${T('2. ფაილის ჩამოტვირთვა','2. Download the file')}</b><small>${T('ჩამოტვირთეთ და ხელით ატვირთეთ GitHub-ზე (Add file → Upload files) იმავე სახელით.','Download it and upload it to GitHub yourself (Add file → Upload files) with the same name.')}</small></div>
+   <div class="mf" style="margin:0"><span style="flex:1"></span><button type="button" class="btn" data-dl>${T('ჩამოტვირთვა','Download')} · ${esc(fn)}</button></div></div>
+ </form>`;
+ $('mdl').hidden=false;const f=$('pf'),st=$('pst');
+ const save=()=>{const [o,r]=(f.repo.value.trim()).split('/');const cfg={owner:o||'',repo:r||'',branch:f.branch.value.trim()||'main',path:f.path.value.trim().replace(/^\/+/,''),token:f.rem.checked?f.token.value.trim():''};try{localStorage.setItem(GHK,JSON.stringify(cfg))}catch(e){}return Object.assign({},cfg,{token:f.token.value.trim()})};
+ f.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-x'))return closeM();
+  if(b.hasAttribute('data-dl')){const c2=save(),v=Date.now().toString(36),html=bakedHtml(v);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=c2.path.split('/').pop()||'index.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);try{localStorage.setItem('ny27-seedv',v)}catch(e){}toast(T('ფაილი ჩამოიტვირთა — ატვირთეთ GitHub-ზე იმავე სახელით','File downloaded — upload it to GitHub with the same name'));return}
+  if(b.hasAttribute('data-gh')){const c2=save();if(!c2.owner||!c2.repo||!c2.path||!c2.token){st.className='pst er';st.textContent=T('შეავსეთ რეპოზიტორია, გზა და ტოკენი','Fill in repository, path and token');return}
+   b.disabled=true;st.className='pst';st.textContent=T('ინახება…','Saving…');
+   const api=`https://api.github.com/repos/${encodeURIComponent(c2.owner)}/${encodeURIComponent(c2.repo)}/contents/${c2.path.split('/').map(encodeURIComponent).join('/')}`,H={Authorization:'Bearer '+c2.token,Accept:'application/vnd.github+json'};
+   try{let sha;const g=await fetch(api+'?ref='+encodeURIComponent(c2.branch),{headers:H});if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error((await g.json().catch(()=>({}))).message||('HTTP '+g.status));
+    const v=Date.now().toString(36),html=bakedHtml(v);
+    const p=await fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({message:'Update media plan '+new Date().toISOString().slice(0,16).replace('T',' '),content:b64utf8(html),branch:c2.branch,...(sha?{sha}:{})})});
+    if(!p.ok)throw new Error((await p.json().catch(()=>({}))).message||('HTTP '+p.status));
+    try{localStorage.setItem('ny27-seedv',v)}catch(e){}
+    const j=await p.json();st.className='pst ok';st.innerHTML=`${T('შენახულია ✓ GitHub Pages 1–2 წუთში განახლდება.','Saved ✓ GitHub Pages updates in 1–2 minutes.')} ${j.commit&&j.commit.html_url?`<a href="${esc(j.commit.html_url)}" target="_blank" rel="noopener">commit</a>`:''}`}
+   catch(er){st.className='pst er';st.textContent=T('ვერ შეინახა: ','Could not save: ')+er.message}
+   b.disabled=false}})}
+$('pubBtn').addEventListener('click',openPub);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(curPage()==='overview'){drawGarland();drawHero();drawCaps();drawBch()}},120)});
 document.fonts&&document.fonts.ready.then(()=>{if(curPage()==='overview'){drawHero();drawCaps()}});
 }
